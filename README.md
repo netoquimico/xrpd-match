@@ -5,23 +5,23 @@
 
 ---
 
-## Explicação simples (em português, sem jargão)
+## In plain words (no jargon)
 
-**1. Por que isso importa?** Muitas substâncias, inclusive remédios, podem cristalizar de formas diferentes. É a mesma molécula, com as peças empilhadas de outro jeito, como tijolos montados em paredes diferentes. Essas formas se chamam **polimorfos**, e podem dissolver em velocidades diferentes. Por isso, quem fabrica medicamento precisa confirmar que cada lote de matéria-prima chegou na forma certa.
+**1. Why does this matter?** Many substances, including drugs, can crystallize in more than one way. It is the same molecule with its pieces stacked differently, like the same bricks building different walls. These forms are called **polymorphs**, and they can dissolve at different speeds. That is why a drug manufacturer must confirm that every batch of raw material arrived in the right form.
 
-**2. Como se descobre a forma?** Com **difração de raios X de pó (XRPD)**. O aparelho mede um gráfico com vários picos, e cada forma cristalina tem os picos em posições próprias. É uma **impressão digital**: forma diferente, digital diferente.
+**2. How do you find out the form?** With **powder X-ray diffraction (XRPD)**. The instrument measures a chart with several peaks, and each crystal form puts its peaks in its own positions. It works like a **fingerprint**: different form, different fingerprint.
 
-**3. O problema.** Hoje, muita gente compara esses gráficos "no olho", colocando um por cima do outro. Funciona, mas cansa, depende de quem olha e não deixa registro do critério.
+**3. The problem.** Many labs still compare these charts by eye, laying one over the other. It works, but it is tiring, it depends on who is looking, and it leaves no record of the criterion.
 
-**4. O que o xrpd-match faz.** Ele pega o gráfico do aparelho e compara com a referência. A referência pode ser um padrão medido antes ou um arquivo de estrutura cristalina (CIF), do qual ele **calcula** o gráfico esperado. O resultado vem em três partes:
+**4. What xrpd-match does.** It takes the chart from the instrument and compares it with a reference. The reference can be a pattern measured before or a crystal structure file (CIF), from which the tool **calculates** the expected chart. You get three things:
 
-- uma **nota de 0 a 100** de semelhança;
-- a lista de **picos que não deveriam estar ali**, que é o sinal clássico de outra forma misturada;
-- um **relatório em HTML** com os dois gráficos espelhados, para qualquer pessoa ver a diferença.
+- a **similarity score from 0 to 100**;
+- the list of **peaks that should not be there**, the classic sign of another form mixed in;
+- an **HTML report** with both charts mirrored, so anyone can see the difference.
 
-**5. O detalhe que faz diferença.** Um gráfico medido nunca cai exatamente no mesmo lugar que o de referência: há pequenos deslocamentos do aparelho e da amostra. Uma correlação comum (Pearson) despenca com 0,1° de deslocamento. No exemplo abaixo, ela dá 0,56 para a forma **certa**. A nota do xrpd-match usa a correlação cruzada ponderada (de Gelder, 2001), que tolera esses pequenos deslocamentos, e ainda estima e corrige o deslocamento.
+**5. The detail that makes the difference.** A measured chart never lands exactly where the reference is: the instrument and the sample add small shifts. A plain (Pearson) correlation collapses with a 0.1° shift. In the example below it gives 0.56 for the **right** form. The xrpd-match score uses the weighted cross-correlation (de Gelder, 2001), which tolerates small shifts, and it also estimates and corrects the shift.
 
-**6. O que ele NÃO faz.** A nota é um índice de semelhança, **não uma probabilidade**. Uma nota alta não prova que não há outra forma misturada: no exemplo com um pouco de rutilo misturado (picos com cerca de 10% da intensidade do principal), a nota continua em 96, e quem denuncia a mistura é a lista de picos não explicados. Quantificar a mistura exige refinamento de Rietveld. Em indústria farmacêutica (GMP), qualquer uso para liberar lote exige validação do método. Pense nele como **triagem e padronização**, não como o carimbo final.
+**6. What it does NOT do.** The score is a similarity index, **not a probability**. A high score does not prove that no other form is mixed in: in the example with a little rutile mixed in (peaks at about 10% of the main peak intensity), the score stays at 96, and what gives the mixture away is the list of unexplained peaks. Quantifying a mixture requires Rietveld refinement. In pharmaceutical manufacturing (GMP), any use to release a batch requires a validated method. Think of it as **screening and standardization**, not the final stamp.
 
 ---
 
