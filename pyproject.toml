@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xrpd-match"
+version = "0.1.0"
+description = "Compare a measured powder X-ray diffraction (XRPD) scan with reference patterns or CIF files: similarity score, peak check and HTML report."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "José Antônio do Nascimento Neto"}]
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.22", "scipy>=1.8", "matplotlib>=3.5"]
+
+[project.optional-dependencies]
+cif = ["pymatgen>=2023.1"]
+dev = ["pytest", "pymatgen>=2023.1"]
+
+[project.scripts]
+xrpd-match = "xrpd_match.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
